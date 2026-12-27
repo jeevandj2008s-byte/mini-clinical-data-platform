@@ -462,8 +462,11 @@ def deidentify_all(
 
         # Create query indexes on clean_* tables
         conn.execute('CREATE INDEX IF NOT EXISTS idx_clean_cond_pat_code ON clean_conditions ("PATIENT", "CODE")')
+        conn.execute('CREATE INDEX IF NOT EXISTS idx_clean_cond_code_pat ON clean_conditions ("CODE", "PATIENT")')
         conn.execute('CREATE INDEX IF NOT EXISTS idx_clean_med_pat_gname ON clean_medications ("PATIENT", "GENERIC_NAME")')
+        conn.execute('CREATE INDEX IF NOT EXISTS idx_clean_med_gname_pat ON clean_medications ("GENERIC_NAME", "PATIENT")')
         conn.execute('CREATE INDEX IF NOT EXISTS idx_clean_obs_pat_code_date ON clean_observations ("PATIENT", "CODE", "DATE")')
+        conn.execute('CREATE INDEX IF NOT EXISTS idx_clean_obs_code_type_units_val ON clean_observations ("CODE", "TYPE", "UNITS", "PATIENT", "VALUE")')
 
         # Scrub raw identifiers in rejected_rows & re-export output/rejection_summary.csv
         scrubbed_rej = _scrub_rejected_rows(conn, patient_map, pseudonym)

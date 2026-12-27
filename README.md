@@ -1,53 +1,82 @@
-# Mini Clinical Data Platform
+# Mini Clinical Data Platform (Full-Stack)
 
-A reusable, privacy-preserving Python clinical data pipeline and FastAPI query service that ingests raw patient CSVs into a normalized, de-identified SQLite database and answers aggregate epidemiological queries without exposing patient-level records.
+A reusable, privacy-preserving clinical data pipeline (`src/`), aggregate-only FastAPI backend, and frosted-glass Next.js 15 dashboard (`frontend/`) that ingests raw patient CSVs into a normalized, de-identified SQLite database and serves aggregate epidemiological analytics without exposing patient-level records.
 
-## Setup (Under 5 Minutes)
+## Live Dashboard
 
+- **Deployed URL:** https://verdant-clinical-app.embarko.app/
+- **Overview:** Provides an interactive, aggregate-only clinical interface to explore de-identified patient counts by diagnosis (SNOMED), lab value (LOINC + threshold), and generic drug name, alongside the metformin/HbA1c epidemiological research cohort funnel. Every query enforces `< 10` patient count suppression (`HTTP 403`) with zero patient-level rows exposed.
+
+## Setup
+
+### 1. Backend Dependencies (Python 3)
 ```bash
 pip install -r requirements.txt
 ```
 
-> **Note:** Raw datasets (`*.csv`, `coherent-clinical-data-csv/`) and generated SQLite databases (`*.db`) are excluded from the repository via `.gitignore`.
+### 2. Frontend Dependencies (Node.js 18+)
+```bash
+cd frontend
+npm install
+```
+
+Create `frontend/.env.local`:
+```env
+CLINICAL_API_BASE_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+```
+
+> **Note:** Raw datasets (`*.csv`, `coherent-clinical-data-csv/`), generated SQLite databases (`*.db`), and `.env.local` are excluded from the repository via `.gitignore`.
 
 ## Quick Start
 
-### 1. Run the End-to-End Pipeline
-Pass any directory containing `patients.csv`, `conditions.csv`, `medications.csv`, and `observations.csv`:
-
+### 1. Run the CLI Pipeline (Optional if importing via UI)
 ```bash
 python run_pipeline.py --data-dir <path>
 ```
 
-Optional flags:
-- `--db-path clinical.db` (default: `clinical.db`)
-- `--out-dir output` (default: `output`)
-- `--shift-dates` (enables deterministic per-patient date shifting)
-
-This runs Ingestion (`src/ingest.py`) → Normalization (`src/normalize.py`) → De-identification & Privacy Audit (`src/deidentify.py`) → Target Research Query (`src/query_research.py`), generating:
-- `output/normalization_report.json` — exact row counts affected by each rule
-- `output/rejection_summary.csv` — scrubbed log of every rejected/deduplicated row
-- `output/research_result.json` — cohort funnel and matching patient count
-
-### 2. Start the Aggregate-Only Query API
+### 2. Start the FastAPI Backend (Port 8000)
 ```bash
-uvicorn src.api:app --reload
+uvicorn src.api:app --reload --host 127.0.0.1 --port 8000
 ```
 
-### 3. Run the Automated Bad-Input & Privacy Test Suite
+### 3. Start the Next.js Clinical Dashboard (Port 3000)
 ```bash
+cd frontend
+npm run dev
+```
+Open **http://127.0.0.1:3000** (or `http://localhost:3000`).
+
+## API Endpoints
+
+- `GET /health` — Backend & database health check
+- `GET /api/system/status` — Database readiness & minimum suppression threshold (`k=10`)
+- `GET /query/research` — Target research cohort count (`66` on reference dataset)
+- `GET /query/diagnosis?code=...&description=...` — Distinct patients by SNOMED code or description (`403` if `< 10`)
+- `GET /query/lab?code=...&op=...&value=...&units=...` — Distinct patients by LOINC threshold (`403` if `< 10`, `400` on invalid unit)
+- `GET /query/drug?generic_name=...` — Distinct patients by normalized generic drug (`403` if `< 10`)
+- `GET /report/normalization` — Exact CSV rows affected per normalization rule
+- `GET /report/rejections` — Aggregate rejection totals grouped by source file & reason
+- `GET /report/research` — Cohort narrowing funnel with `k=10` & pairwise differencing suppression
+- `GET /api/dashboard/summary` & `GET /api/dashboard/distribution` — Aggregate dashboard cards & top `k >= 10` distributions
+- `POST /api/import/upload`, `GET /api/import/status/{job_id}`, `GET /api/import/report/{job_id}` — Validated 4-CSV upload & serialized pipeline runner
+
+## Automated Tests
+
+```bash
+# Bad-input & privacy test suite
 python -m pytest tests/test_bad_inputs.py -v
+
+# Full backend & API integration test suite
+python -m pytest tests/ -v
+
+# Frontend privacy & suppression unit tests + production build
+cd frontend
+npx tsx --test lib/privacy.test.ts
+npm run build
 ```
-
-## Example API Queries & Privacy Behavior
-
-- **Research question count:** `GET http://127.0.0.1:8000/query/research` → `200 OK` with `patient_count` (`66` on the reference dataset)
-- **Count by diagnosis (SNOMED or description):** `GET http://127.0.0.1:8000/query/diagnosis?code=44054006` → `200 OK` (`patient_count: 382`)
-- **Count by lab threshold (LOINC + operator + value):** `GET http://127.0.0.1:8000/query/lab?code=4548-4&op=gt&value=5.7&units=%25` → `200 OK` (`patient_count: 1400`)
-- **Count by generic drug name:** `GET http://127.0.0.1:8000/query/drug?generic_name=metformin` → `200 OK` (`patient_count: 215`)
-- **Small-cell privacy suppression (`count < 10`):** `GET http://127.0.0.1:8000/query/diagnosis?code=60951000119105` → **`403 Forbidden`** (`"Privacy suppression: result count is below the minimum threshold of 10 patients."`)
 
 ## Known Limitations & Scope Exclusions
 
-- **Known limitations:** Unit conversion uses an explicit verified mapping (`g/dL` → `g/L`, `[iU]/L` → `U/L`, `mL/min` → `mL/min/{1.73_m2}`) rather than full UCUM algebra, and minimum-count suppression (`< 10`) without differential privacy noise does not by itself prevent multi-query differencing attacks (see [REPORT.md](REPORT.md)).
-- **Excluded from scope:** A frontend web UI, production authentication/rate-limiting middleware, and automated query-budget accounting were intentionally excluded to keep the platform lightweight, CLI/API-first, and easy to audit.
+- **Not production/HIPAA-certified:** Small-cell suppression (`k = 10`) alone does not prevent multi-query differencing attacks; production deployments require differential privacy noise and query-budget auditing (see [REPORT.md](REPORT.md)).
+- **Scope exclusions:** Production authentication/RBAC, multi-tenant databases, and full UCUM unit algebra are excluded from this local demonstration prototype.
