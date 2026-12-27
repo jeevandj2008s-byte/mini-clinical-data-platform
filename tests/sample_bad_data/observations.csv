@@ -1,0 +1,16 @@
+DATE,PATIENT,ENCOUNTER,CODE,DESCRIPTION,VALUE,UNITS,TYPE
+2020-02-10T09:00:00Z,SYNTH-PAT-001,SYNTH-ENC-O1,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-002,SYNTH-ENC-O2,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-003,SYNTH-ENC-O3,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-004,SYNTH-ENC-O4,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-005,SYNTH-ENC-O5,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-006,SYNTH-ENC-O6,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-007,SYNTH-ENC-O7,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-008,SYNTH-ENC-O8,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-009,SYNTH-ENC-O9,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-010,SYNTH-ENC-O10,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-011,SYNTH-ENC-O11,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-012,SYNTH-ENC-O12,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-001,SYNTH-ENC-O1,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.2,%,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-013,SYNTH-ENC-O13,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,6.5,mg/dL,numeric
+2020-02-10T09:00:00Z,SYNTH-PAT-018,SYNTH-ENC-O18,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,14.5,%,numeric

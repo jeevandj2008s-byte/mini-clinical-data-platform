@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Databases & generated pipeline outputs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+output/
+outputs/
+tests/output/
+
+# Raw clinical datasets & CSVs (keep only tiny synthetic test fixtures)
+*.csv
+!tests/sample_bad_data/*.csv
+coherent-clinical-data-csv/
+coherent-clinical-data-csv.zip
+data/
+
+# Secrets / env
+.env
+.env.*

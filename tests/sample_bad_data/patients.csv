@@ -1,0 +1,20 @@
+Id,BIRTHDATE,DEATHDATE,SSN,DRIVERS,PASSPORT,PREFIX,FIRST,LAST,SUFFIX,MAIDEN,MARITAL,RACE,ETHNICITY,GENDER,BIRTHPLACE,ADDRESS,CITY,STATE,COUNTY,ZIP,LAT,LON,HEALTHCARE_EXPENSES,HEALTHCARE_COVERAGE
+SYNTH-PAT-001,1970-05-10,,999-10-0001,D00001,P00001,Mr.,TestFirst1,TestLast1,,,M,white,nonhispanic,M,Boston MA US,1 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-002,1970-05-10,,999-10-0002,D00002,P00002,Mr.,TestFirst2,TestLast2,,,M,white,nonhispanic,M,Boston MA US,2 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-003,1970-05-10,,999-10-0003,D00003,P00003,Mr.,TestFirst3,TestLast3,,,M,white,nonhispanic,M,Boston MA US,3 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-004,1970-05-10,,999-10-0004,D00004,P00004,Mr.,TestFirst4,TestLast4,,,M,white,nonhispanic,M,Boston MA US,4 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-005,1970-05-10,,999-10-0005,D00005,P00005,Mr.,TestFirst5,TestLast5,,,M,white,nonhispanic,M,Boston MA US,5 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-006,1970-05-10,,999-10-0006,D00006,P00006,Mr.,TestFirst6,TestLast6,,,M,white,nonhispanic,M,Boston MA US,6 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-007,1970-05-10,,999-10-0007,D00007,P00007,Mr.,TestFirst7,TestLast7,,,M,white,nonhispanic,M,Boston MA US,7 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-008,1970-05-10,,999-10-0008,D00008,P00008,Mr.,TestFirst8,TestLast8,,,M,white,nonhispanic,M,Boston MA US,8 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-009,1970-05-10,,999-10-0009,D00009,P00009,Mr.,TestFirst9,TestLast9,,,M,white,nonhispanic,M,Boston MA US,9 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-010,1970-05-10,,999-10-0010,D00010,P00010,Mr.,TestFirst10,TestLast10,,,M,white,nonhispanic,M,Boston MA US,10 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-011,1970-05-10,,999-10-0011,D00011,P00011,Mr.,TestFirst11,TestLast11,,,M,white,nonhispanic,M,Boston MA US,11 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-012,1970-05-10,,999-10-0012,D00012,P00012,Mr.,TestFirst12,TestLast12,,,M,white,nonhispanic,M,Boston MA US,12 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-013,1970-05-10,,999-10-0013,D00013,P00013,Mr.,TestFirst13,TestLast13,,,M,white,nonhispanic,M,Boston MA US,13 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-014,1970-05-10,,999-10-0014,D00014,P00014,Mr.,TestFirst14,TestLast14,,,M,white,nonhispanic,M,Boston MA US,14 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-015,1970-05-10,,999-10-0015,D00015,P00015,Mr.,TestFirst15,TestLast15,,,M,white,nonhispanic,M,Boston MA US,15 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-016,1970-05-10,,999-10-0016,D00016,P00016,Mr.,TestFirst16,TestLast16,,,M,white,nonhispanic,M,Boston MA US,16 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-017,1970-05-10,,999-10-0017,D00017,P00017,Mr.,TestFirst17,TestLast17,,,M,white,nonhispanic,M,Boston MA US,17 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-018,1970-05-10,,999-10-0018,D00018,P00018,Mr.,TestFirst18,TestLast18,,,M,white,nonhispanic,M,Boston MA US,18 Sample Ave,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,1000.0,500.0
+SYNTH-PAT-BAD-BDATE,1800-01-01,,999-99-9999,D99999,P99999,Ms.,Impossible,Birthdate,,,S,white,nonhispanic,F,Boston MA US,999 Invalid Rd,Boston,Massachusetts,Suffolk,02101,42.36,-71.05,0.0,0.0
